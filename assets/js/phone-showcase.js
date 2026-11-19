@@ -10,6 +10,23 @@
 
     const screen = host.querySelector('.phone-screen');
     const rotor = host.querySelector('.phone-rotor');
+    const cardTop = host.querySelector('.card-top');
+    const cardBottom = host.querySelector('.card-bottom');
+    const cardLabels = [
+        ['26000+ Books', 'Audio Books'],
+        ['Search Books & Audio', 'Title & Author'],
+        ['Book Summary', 'Offline Reading'],
+        ['Ethnic Books', 'Save & Share'],
+        ['About the Author', 'Books & Bio'],
+        ['Reading Record', 'Resume Reading'],
+        ['Audiobook', 'Background Listening']
+    ];
+    const setCardLabels = position => {
+        const pair = cardLabels[position % cardLabels.length] || cardLabels[0];
+        if (cardTop) cardTop.textContent = pair[0];
+        if (cardBottom) cardBottom.textContent = pair[1];
+    };
+    setCardLabels(0);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const cache = new Map();
     const current = screen.querySelector('.phone-slide');
@@ -28,7 +45,7 @@
 
     current.querySelector('img').src = sources[0].src;
     screen.setAttribute('aria-label', sources[0].alt);
-    const active = () => entered && visible && pageActive && !document.hidden && !reduced.matches;
+    const active = () => entered && visible && pageActive && !document.hidden;
     const clearTimer = () => {
         window.clearTimeout(timer);
         timer = 0;
@@ -53,7 +70,7 @@
         return cache.get(position);
     };
     const prepareNext = async () => {
-        if (loading || nextScreen || sources.length < 2 || reduced.matches) return;
+        if (loading || nextScreen || sources.length < 2) return;
         loading = true;
         let position = index;
         let image = null;
@@ -82,6 +99,7 @@
             nextScreen = null;
             switchedThisTurn = true;
             screen.setAttribute('aria-label', sources[index].alt);
+            setCardLabels(index);
             prepareNext();
         }
         frame = window.requestAnimationFrame(watchRotation);
@@ -89,17 +107,36 @@
     const startWatching = () => {
         if (!frame && active() && rotating) frame = window.requestAnimationFrame(watchRotation);
     };
+    const swapReduced = () => {
+        if (!active() || rotating) return;
+        if (!nextScreen) {
+            prepareNext();
+            schedule();
+            return;
+        }
+        current.replaceChildren(nextScreen.image);
+        index = nextScreen.position;
+        nextScreen = null;
+        screen.setAttribute('aria-label', sources[index].alt);
+        setCardLabels(index);
+        prepareNext();
+        schedule();
+    };
     const schedule = () => {
         clearTimer();
         if (!active() || rotating) return;
         prepareNext();
         timer = window.setTimeout(() => {
             if (!active()) return;
+            if (reduced.matches) {
+                swapReduced();
+                return;
+            }
             rotating = true;
             switchedThisTurn = false;
             host.classList.add('is-rotating');
             startWatching();
-        }, 3500);
+        }, reduced.matches ? 5000 : 3500);
     };
     const sync = () => {
         host.classList.toggle('is-idle', !active());
@@ -107,6 +144,7 @@
             rotating = false;
             host.classList.remove('is-rotating');
             screen.style.visibility = 'visible';
+            stopWatching();
         }
         if (active()) startWatching();
         else stopWatching();

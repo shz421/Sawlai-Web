@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sawlai reader profile and completed books.">
+    <title>Reader Profile - Sawlai Library</title>
+    <link rel="icon" type="image/png" href="assets/images/app-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/styles/aos.css">
+    <link rel="stylesheet" href="assets/styles/style.css">
+    <link rel="stylesheet" href="assets/styles/responsive.css">
+    <link rel="stylesheet" href="assets/styles/site.css?v=18">
+    <link rel="stylesheet" href="assets/styles/library-theme.css">
+    <link rel="stylesheet" href="assets/styles/user-profile.css?v=11">
+</head>
+
+<body class="profile-page">
+    <div class="page_wrapper sawlai_site">
+        <div id="preloader" aria-hidden="true">
+            <div class="brand-loader">
+                <img src="assets/images/app-logo.png" alt="Sawlai Library">
+                <p>Sawlai Library</p>
+                <div id="loader"></div>
+            </div>
+        </div>
+
+        <header class="saw-header" id="home">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg saw-nav" aria-label="Main Navigation">
+                    <a class="navbar-brand saw-brand" href="/">
+                        <img src="assets/images/app-logo.png" alt="Sawlai Library Logo">
+                        <span>Sawlai Library</span>
+                    </a>
+
+                    <button class="navbar-toggler saw-toggler" type="button" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span></span><span></span><span></span>
+                    </button>
+
+                    <div class="saw-menu" id="navbarSupportedContent">
+                        <ul class="navbar-nav ml-auto saw-links">
+                            <li class="nav-item"><a class="nav-link" href="/#home">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="readers">Readers</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/#download">Download</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about-us">About Us</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section class="profile-shell" aria-labelledby="user-profile-title">
+                <div class="container">
+                    <div id="user-profile-loading" class="profile-loading">
+                        <p class="sr-only" role="status">Loading reader profile...</p>
+                        <div class="profile-skeleton-hero" aria-hidden="true">
+                            <span class="profile-skeleton profile-skeleton-avatar"></span>
+                            <div class="profile-skeleton-lines">
+                                <span class="profile-skeleton profile-skeleton-line is-short"></span>
+                                <span class="profile-skeleton profile-skeleton-line is-name"></span>
+                                <span class="profile-skeleton profile-skeleton-line"></span>
+                            </div>
+                            <span class="profile-skeleton profile-skeleton-total"></span>
+                        </div>
+                        <div class="profile-skeleton-cards" aria-hidden="true">
+                            <span class="profile-skeleton profile-skeleton-card"></span>
+                            <span class="profile-skeleton profile-skeleton-card"></span>
+                            <span class="profile-skeleton profile-skeleton-card"></span>
+                            <span class="profile-skeleton profile-skeleton-card"></span>
+                            <span class="profile-skeleton profile-skeleton-card"></span>
+                            <span class="profile-skeleton profile-skeleton-card"></span>
+                        </div>
+                    </div>
+
+                    <div id="user-profile-error" class="profile-state" hidden role="alert">
+                        <span class="profile-state-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16.5h.01" /></svg>
+                        </span>
+                        <h2>Profile unavailable</h2>
+                        <p id="user-profile-error-text">We could not load this reader profile.</p>
+                        <a class="profile-btn profile-btn-ghost" href="readers">Browse readers</a>
+                    </div>
+
+                    <article id="user-profile" aria-labelledby="user-profile-title" hidden>
+                        <header class="profile-hero">
+                            <div class="profile-hero-wall" id="profile-cover-wall" aria-hidden="true"></div>
+
+                            <div class="profile-hero-main">
+                                <div class="profile-avatar-ring">
+                                    <img id="user-profile-avatar" class="profile-avatar-img" src="assets/images/app-logo.png" alt="Reader profile">
+                                </div>
+
+                                <div class="profile-identity">
+                                    <p class="eyebrow profile-eyebrow">Reader Profile</p>
+                                    <h1 class="profile-name" id="user-profile-title">Reader</h1>
+                                    <div class="profile-actions">
+                                        <a id="user-profile-share" class="profile-btn profile-btn-primary" href="#" hidden>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.7 6.8-4.1" /><path d="m8.6 13.3 6.8 4.1" /></svg>
+                                            <span>Share profile</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="profile-total">
+                                    <strong id="user-profile-count">-</strong>
+                                    <span>Books completed</span>
+                                </div>
+                            </div>
+                        </header>
+
+                        <section class="profile-library" aria-label="Completed books">
+                            <div id="profile-books"></div>
+
+                            <div id="profile-books-empty" class="profile-books-empty" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" /><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" /></svg>
+                                <p>No public completed books found.</p>
+                            </div>
+                        </section>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="saw-footer">
+            <div class="container">
+                <div class="footer-top">
+                    <a class="footer-brand" href="/">
+                        <img src="assets/images/app-logo.png" alt="Sawlai Library logo">
+                        <span>Sawlai Library</span>
+                    </a>
+                    <ul class="social-links" aria-label="Social links">
+                        <li><a href="https://t.me/shz421" target="_blank" rel="noopener">Telegram</a></li>
+                        <li><a href="privacy-policy">Privacy</a></li>
+                        <li><a href="dmca">DMCA</a></li>
+                    </ul>
+                </div>
+                <p class="copyright">Copyright 2024 - 2027  All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/scripts/jquery.js"></script>
+    <script src="assets/scripts/bootstrap.min.js"></script>
+    <script src="assets/scripts/aos.js"></script>
+    <script src="assets/scripts/site.js?v=12"></script>
+</body>
+
+</html>

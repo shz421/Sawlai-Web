@@ -259,10 +259,15 @@
     background: rgba(10, 24, 40, .78);
     box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
     pointer-events: none;
+    transition: opacity .3s ease;
 }
 
-.hero-visual .card-top { top: 19%; left: 0; }
-.hero-visual .card-bottom { bottom: 19%; right: 0; }
+.hero-visual .card-top { top: 14%; left: 8%; }
+.hero-visual .card-bottom { bottom: 17%; right: 8%; }
+
+.hero-visual.is-rotating .floating-card {
+    opacity: 0;
+}
 
 .hero-visual.is-idle .phone-float,
 .hero-visual.is-idle .phone-rotor { animation-play-state: paused; }
@@ -307,7 +312,7 @@
     .showcase-ready .phone-entry,
     .showcase-ready.is-revealed .phone-entry {
         opacity: 1;
-        transform: none;
+        transform: translate3d(0, 0, 0) rotateX(2deg) rotateY(0deg) scale(1);
         transition: none;
     }
     .hero-visual.has-entered .phone-float,

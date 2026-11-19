@@ -6,7 +6,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
-    routes = {"/about-us", "/readers", "/reader", "/privacy-policy", "/dmca"}
+    routes = {"/about-us", "/readers", "/user-profile", "/privacy-policy", "/dmca"}
 
     def rewrite_route(self):
         parts = urlsplit(self.path)

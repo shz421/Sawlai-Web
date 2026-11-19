@@ -251,12 +251,24 @@ test('pauses angle tracking and resumes the same turn without a premature or dup
     assert.equal(app.incoming(), undefined);
 });
 
-test('reduced motion stays static and cancels tracking without switching a front-facing image', async () => {
-    const reducedApp = setup({ reduced: true });
-    reducedApp.reveal();
-    await reducedApp.tick(10000);
-    assert.equal(reducedApp.timers.size, 0);
-    assert.equal(reducedApp.loads.length, 0);
+test('reduced motion cycles screens with static swaps and no 3D rotation', async () => {
+    const app = setup({ reduced: true });
+    app.reveal();
+    await app.tick(1200);
+    assert.equal(app.host.classList.contains('has-entered'), true);
+    assert.equal(app.frames.size, 0);
+    assert.equal(app.timers.size, 1);
+    assert.equal(app.screen.attributes['aria-label'], screenshots[0].alt);
+    await app.tick(3799);
+    assert.equal(app.screen.attributes['aria-label'], screenshots[0].alt);
+    await app.tick(1);
+    assert.equal(app.host.classList.contains('is-rotating'), false);
+    assert.equal(app.frames.size, 0);
+    assert.equal(app.screen.attributes['aria-label'], screenshots[1].alt);
+    assert.equal(app.timers.size, 1);
+});
+
+test('switching to reduced motion cancels a turn and continues with static swaps', async () => {
     const app = setup();
     app.reveal();
     await app.tick(1200);
@@ -264,21 +276,18 @@ test('reduced motion stays static and cancels tracking without switching a front
     assert.equal(app.host.classList.contains('is-rotating'), true);
     app.media.matches = true;
     app.media.emit('change');
+    assert.equal(app.host.classList.contains('is-rotating'), false);
     assert.equal(app.screen.children.length, 1);
     assert.equal(app.incoming(), undefined);
-    assert.equal(app.host.classList.contains('is-rotating'), false);
     assert.equal(app.frames.size, 0);
-    assert.equal(app.timers.size, 0);
+    assert.equal(app.screen.style.visibility, 'visible');
+    assert.equal(app.timers.size, 1);
+    await app.tick(5000);
+    assert.equal(app.screen.attributes['aria-label'], screenshots[1].alt);
     app.media.matches = false;
     app.media.emit('change');
     await app.tick(3500);
-    await app.sample(180);
-    assert.equal(app.screen.attributes['aria-label'], screenshots[1].alt);
-    app.media.matches = true;
-    app.media.emit('change');
-    assert.equal(app.screen.children.length, 1);
-    assert.equal(app.timers.size, 0);
-    assert.equal(app.screen.style.visibility, 'visible');
+    assert.equal(app.host.classList.contains('is-rotating'), true);
 });
 
 test('skips failed images and reads gallery changes without a hardcoded source list', async () => {

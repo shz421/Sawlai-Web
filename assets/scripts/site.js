@@ -55,7 +55,7 @@
     document.addEventListener("error", function (event) {
         const img = event.target;
         if (!img || img.tagName !== "IMG") return;
-        if (!img.classList.contains("reader-avatar") && !img.classList.contains("reader-profile-avatar")) return;
+        if (!img.classList.contains("reader-avatar") && !img.classList.contains("profile-avatar-img")) return;
         if (img.dataset.fallbackApplied) return;
         img.dataset.fallbackApplied = "1";
 
@@ -99,7 +99,7 @@
 
         if (path.indexOf("about-us") > -1) {
             match = "about-us";
-        } else if (path.indexOf("readers") > -1 || path.indexOf("reader") > -1) {
+        } else if (path.indexOf("readers") > -1 || path.indexOf("user-profile") > -1) {
             match = "readers";
         } else if (isHomePath) {
             match = currentHash === "#download" ? "#download" : "#home";
@@ -241,18 +241,21 @@
         });
     };
 
-    const readerHref = function (reader) {
-        return "reader?id=" + encodeURIComponent(String(reader.id || ""));
+    const profileHref = function (reader) {
+        return "user-profile?id=" + encodeURIComponent(String(reader.id || ""));
     };
 
     const avatarMarkup = function (reader, className) {
         const name = String(reader.username || "Reader");
+        let avatar;
         if (reader.photo) {
-            return '<img class="' + className + '" src="' + escapeHtml(String(reader.photo)) + '" alt="' +
+            avatar = '<img class="' + className + '" src="' + escapeHtml(String(reader.photo)) + '" alt="' +
                 escapeHtml(name) + '" loading="lazy" decoding="async">';
+        } else {
+            avatar = '<span class="' + className + ' avatar-initials" style="--tint:' + tintFor(name) +
+                '" aria-hidden="true">' + escapeHtml(initialsOf(name)) + "</span>";
         }
-        return '<span class="' + className + ' avatar-initials" style="--tint:' + tintFor(name) +
-            '" aria-hidden="true">' + escapeHtml(initialsOf(name)) + "</span>";
+        return '<span class="reader-avatar-ring">' + avatar + "</span>";
     };
 
     const readerCardHtml = function (reader, badgeHtml) {
@@ -262,7 +265,7 @@
             ? "<small>Latest finish " + escapeHtml(formatCompletedDate(reader.latestFinishedAt)) + "</small>"
             : "<small>No public books yet</small>";
         return '<a class="reader-card" data-reader-id="' + escapeHtml(String(reader.id || "")) +
-            '" href="' + readerHref(reader) + '">' +
+            '" href="' + profileHref(reader) + '">' +
             badgeHtml +
             avatarMarkup(reader, "reader-avatar") +
             '<div class="reader-card-copy">' +
@@ -330,47 +333,75 @@
             });
     };
 
-    const renderReaderProfilePage = function () {
-        const profile = document.getElementById("reader-profile");
-        if (!profile) return;
+    const renderUserProfilePage = function () {
+        const root = document.getElementById("user-profile");
+        if (!root) return;
 
         const params = new URLSearchParams(window.location.search);
         const readerId = params.get("id");
-        const loading = document.getElementById("reader-profile-loading");
-        const error = document.getElementById("reader-profile-error");
-        const title = document.getElementById("reader-profile-title");
-        const avatar = document.getElementById("reader-profile-avatar");
-        const booksTotal = document.getElementById("reader-books-total");
-        const booksWrap = document.getElementById("reader-books");
-        const shareBtn = document.getElementById("reader-profile-share");
+        const loading = document.getElementById("user-profile-loading");
+        const error = document.getElementById("user-profile-error");
+        const errorText = document.getElementById("user-profile-error-text");
+        const title = document.getElementById("user-profile-title");
+        const avatar = document.getElementById("user-profile-avatar");
+        const count = document.getElementById("user-profile-count");
+        const shareBtn = document.getElementById("user-profile-share");
+        const shareLabel = shareBtn ? shareBtn.querySelector("span") : null;
+        const coverWall = document.getElementById("profile-cover-wall");
+        const booksWrap = document.getElementById("profile-books");
+        const booksEmpty = document.getElementById("profile-books-empty");
+
+        const fail = function (message) {
+            if (loading) loading.hidden = true;
+            root.hidden = true;
+            if (error) error.hidden = false;
+            if (errorText) errorText.textContent = message;
+        };
 
         if (!readerId) {
-            if (loading) loading.hidden = true;
-            if (error) {
-                error.hidden = false;
-                error.textContent = "Reader not found.";
-            }
+            fail("Reader not found.");
             return;
         }
 
         fetchJsonStrict(API_BASE + "/v2/public/reader?id=" + encodeURIComponent(readerId))
             .then(function (data) {
-                const reader = data.reader || null;
-                const books = Array.isArray(data.books) ? data.books : [];
+                const reader = data && data.reader ? data.reader : null;
                 if (!reader) throw new Error("Reader not found.");
+
+                const books = (Array.isArray(data.books) ? data.books : []).filter(function (book) {
+                    return book && (book.title || book.photo);
+                });
+                const total = Number(data.total) || Number(reader.completedCount) || books.length;
+                const name = String(reader.username || "Reader");
 
                 if (loading) loading.hidden = true;
                 if (error) error.hidden = true;
 
-                title.textContent = reader.username || "Reader";
-                booksTotal.textContent = String(data.total || books.length || 0);
-                const avatarName = reader.username || "Reader";
-                if (reader.photo) {
-                    avatar.src = String(reader.photo);
-                    avatar.alt = avatarName;
-                } else {
-                    avatar.replaceWith(initialsTile(avatarName, avatar.className));
+                title.textContent = name;
+                if (count) count.textContent = String(total);
+                document.title = name + " - Sawlai Library";
+                const description = document.querySelector('meta[name="description"]');
+                if (description) {
+                    description.setAttribute("content", name + " - completed books on Sawlai Library.");
                 }
+
+                if (avatar) {
+                    if (reader.photo) {
+                        avatar.src = String(reader.photo);
+                        avatar.alt = name;
+                    } else {
+                        avatar.replaceWith(initialsTile(name, avatar.className));
+                    }
+                }
+
+                if (coverWall) {
+                    coverWall.innerHTML = books.filter(function (book) {
+                        return !!book.photo;
+                    }).slice(0, 10).map(function (book) {
+                        return '<img src="' + escapeHtml(String(book.photo)) + '" alt="" loading="lazy" decoding="async">';
+                    }).join("");
+                }
+
                 if (shareBtn) {
                     const shareUrl = window.location.href;
                     shareBtn.hidden = false;
@@ -379,17 +410,17 @@
                         event.preventDefault();
                         if (navigator.share) {
                             navigator.share({
-                                title: (reader.username || "Reader") + " - Sawlai Library",
+                                title: name + " - Sawlai Library",
                                 url: shareUrl
                             }).catch(function () { });
                             return;
                         }
                         if (navigator.clipboard && navigator.clipboard.writeText) {
                             navigator.clipboard.writeText(shareUrl).then(function () {
-                                shareBtn.textContent = "Copied";
+                                if (shareLabel) shareLabel.textContent = "Link copied";
                                 window.setTimeout(function () {
-                                    shareBtn.textContent = "Share Profile";
-                                }, 1200);
+                                    if (shareLabel) shareLabel.textContent = "Share profile";
+                                }, 1600);
                             }).catch(function () {
                                 window.open(shareUrl, "_blank");
                             });
@@ -399,37 +430,47 @@
                     });
                 }
 
-                booksWrap.innerHTML = books.map(function (book) {
-                    const cover = book.photo ? escapeHtml(book.photo) : "assets/images/app-logo.png";
-                    const author = book.author ? '<p>' + escapeHtml(book.author) + '</p>' : "";
+                const cardHtml = function (book) {
+                    const cover = book.photo ? String(book.photo) : avatarFallback;
+                    const author = book.author ? "<p>" + escapeHtml(book.author) + "</p>" : "";
+                    const finished = Number(book.finishedAt)
+                        ? "<small>Completed " + escapeHtml(formatCompletedDate(book.finishedAt)) + "</small>"
+                        : "";
                     const rawLink = String(book.appLink || "");
                     const openLink = rawLink.indexOf("http://") === 0 || rawLink.indexOf("https://") === 0
                         ? rawLink
                         : (API_BASE + (rawLink.indexOf("/") === 0 ? rawLink : ("/" + rawLink)));
                     return '<a class="completed-book-card" href="' + escapeHtml(openLink) + '">' +
                         '<span class="completed-book-cover">' +
-                        '<img src="' + cover + '" alt="' + escapeHtml(book.title) + '" loading="lazy" decoding="async">' +
+                        '<img src="' + escapeHtml(cover) + '" alt="' + escapeHtml(book.title || "") + '" loading="lazy" decoding="async">' +
                         '</span>' +
                         '<div class="completed-book-copy">' +
-                        '<h3>' + escapeHtml(book.title) + '</h3>' +
+                        '<h3>' + escapeHtml(book.title || "") + '</h3>' +
                         author +
-                        '<small>Completed ' + escapeHtml(formatCompletedDate(book.finishedAt)) + '</small>' +
+                        finished +
                         '</div>' +
                         '</a>';
-                }).join("");
+                };
 
-                if (!books.length) {
-                    booksWrap.innerHTML = '<div class="reader-empty">No public completed books found.</div>';
-                }
+                const renderBooks = function () {
+                    if (!booksWrap) return;
 
-                profile.hidden = false;
+                    if (booksEmpty) booksEmpty.hidden = books.length > 0;
+
+                    if (!books.length) {
+                        booksWrap.innerHTML = "";
+                        return;
+                    }
+
+                    booksWrap.innerHTML = '<div class="completed-book-grid">' + books.map(cardHtml).join("") + "</div>";
+                };
+
+                renderBooks();
+                root.hidden = false;
+                root.classList.add("is-ready");
             })
             .catch(function (err) {
-                if (loading) loading.hidden = true;
-                if (error) {
-                    error.hidden = false;
-                    error.textContent = err && err.message ? err.message : "Could not load reader profile.";
-                }
+                fail(err && err.message ? err.message : "Could not load reader profile.");
             });
     };
 
@@ -616,7 +657,7 @@
     };
 
     renderReadersPage();
-    renderReaderProfilePage();
+    renderUserProfilePage();
     renderReaderSearch();
     initShowcaseSlider();
 });
