@@ -1,0 +1,382 @@
+.saw-drawer {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .saw-menu,
+    .saw-menu-backdrop {
+        display: none !important;
+    }
+
+    .saw-drawer {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1400;
+        visibility: hidden;
+        pointer-events: none;
+        transition: visibility 0s linear 0.3s;
+    }
+
+    .saw-drawer.is-open {
+        visibility: visible;
+        pointer-events: auto;
+        transition: visibility 0s;
+    }
+
+    .saw-drawer__scrim {
+        position: absolute;
+        inset: 0;
+        background: rgba(3, 7, 18, 0.68);
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .saw-drawer.is-open .saw-drawer__scrim {
+        opacity: 1;
+    }
+
+    .saw-drawer__panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        width: min(85vw, 380px);
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 100% 0%, rgba(41, 182, 246, 0.17), transparent 44%),
+            linear-gradient(180deg, #0d1629 0%, #0b1020 48%, #080c18 100%);
+        border-left: 1px solid rgba(126, 158, 196, 0.18);
+        border-radius: 24px 0 0 24px;
+        box-shadow: -28px 0 80px rgba(0, 0, 0, 0.6);
+        transform: translateX(102%);
+        transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+        will-change: transform;
+    }
+
+    .saw-drawer.is-open .saw-drawer__panel {
+        transform: translateX(0);
+    }
+
+    .saw-drawer__head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 0 0 auto;
+        padding: 2px 2px 16px;
+        opacity: 0;
+        transform: translateY(-6px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .saw-drawer.is-open .saw-drawer__head {
+        opacity: 1;
+        transform: none;
+    }
+
+    .saw-drawer__brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .saw-drawer__brand:hover,
+    .saw-drawer__brand:focus-visible {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .saw-drawer__brand img {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        border-radius: 12px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .saw-drawer__brand span {
+        min-width: 0;
+        overflow: hidden;
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.98rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .saw-drawer__close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        margin-left: auto;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #dce8f6;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .saw-drawer__close:hover,
+    .saw-drawer__close:focus-visible {
+        border-color: rgba(41, 182, 246, 0.38);
+        background: rgba(41, 182, 246, 0.14);
+        color: #fff;
+    }
+
+    .saw-drawer__close:active {
+        transform: scale(0.96);
+    }
+
+    .saw-drawer__close:focus-visible {
+        outline: 2px solid rgba(41, 182, 246, 0.75);
+        outline-offset: 2px;
+    }
+
+    .saw-drawer__close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .saw-drawer__body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 2px 8px;
+    }
+
+    .saw-drawer__body::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .saw-drawer__body::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: rgba(148, 178, 209, 0.24);
+    }
+
+    .saw-drawer__section {
+        margin: 0 0 4px;
+    }
+
+    .saw-drawer__kicker {
+        margin: 6px 12px 10px;
+        color: #7d90a9;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.67rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        line-height: 1.3;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    .saw-drawer__kicker--mm {
+        color: #8ea3bc;
+        font-family: 'Noto Sans Myanmar', 'Pyidaungsu', 'Myanmar Text', sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.02em;
+        text-transform: none;
+    }
+
+    .saw-drawer__list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .saw-drawer__item {
+        opacity: 0;
+        transform: translateX(16px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        transition-delay: calc(var(--i, 0) * 32ms);
+    }
+
+    .saw-drawer.is-open .saw-drawer__item {
+        opacity: 1;
+        transform: none;
+    }
+
+    .saw-drawer__link {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 52px;
+        padding: 10px 12px;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        color: #d9e6f5;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.94rem;
+        font-weight: 500;
+        line-height: 1.35;
+        text-decoration: none;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    .saw-drawer__link:hover,
+    .saw-drawer__link:focus-visible {
+        border-color: rgba(41, 182, 246, 0.16);
+        background: rgba(41, 182, 246, 0.08);
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .saw-drawer__link:focus-visible {
+        outline: 2px solid rgba(41, 182, 246, 0.75);
+        outline-offset: 2px;
+    }
+
+    .saw-drawer__icon {
+        display: inline-flex;
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        color: #8ba2bd;
+        transition: color 0.2s ease, filter 0.2s ease;
+    }
+
+    .saw-drawer__icon svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .saw-drawer__label {
+        min-width: 0;
+    }
+
+    .saw-drawer__chev {
+        display: inline-flex;
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        margin-left: auto;
+        color: #5f728a;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .saw-drawer__chev svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .saw-drawer__link:hover .saw-drawer__chev,
+    .saw-drawer__link:focus-visible .saw-drawer__chev {
+        color: #29b6f6;
+        transform: translateX(2px);
+    }
+
+    .saw-drawer__link.is-active {
+        border-color: rgba(41, 182, 246, 0.2);
+        background: linear-gradient(90deg, rgba(41, 182, 246, 0.2), rgba(41, 182, 246, 0.05));
+        box-shadow: inset 0 0 0 1px rgba(41, 182, 246, 0.06);
+        color: #fff;
+    }
+
+    .saw-drawer__link.is-active::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 3px;
+        height: 22px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #57c7ff, #29b6f6);
+        box-shadow: 0 0 10px rgba(41, 182, 246, 0.55);
+        transform: translateY(-50%);
+    }
+
+    .saw-drawer__link.is-active .saw-drawer__icon,
+    .saw-drawer__link.is-active .saw-drawer__chev {
+        color: #29b6f6;
+    }
+
+    .saw-drawer__link.is-active .saw-drawer__icon {
+        filter: drop-shadow(0 0 7px rgba(41, 182, 246, 0.45));
+    }
+
+    .saw-drawer__link--mm {
+        font-family: 'Noto Sans Myanmar', 'Pyidaungsu', 'Myanmar Text', sans-serif;
+        font-size: 0.9rem;
+        line-height: 1.55;
+    }
+
+    .saw-drawer__divider {
+        height: 1px;
+        margin: 16px 10px;
+        background: linear-gradient(90deg, transparent, rgba(139, 162, 189, 0.24), transparent);
+    }
+
+    .saw-drawer__foot {
+        flex: 0 0 auto;
+        padding: 14px 10px 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        text-align: center;
+    }
+
+    .saw-drawer__foot strong {
+        display: block;
+        color: #dce8f6;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    .saw-drawer__foot span {
+        display: block;
+        margin-top: 3px;
+        color: #7d90a9;
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+    }
+
+    html.saw-drawer-open,
+    body.saw-drawer-open {
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
+    body.saw-drawer-open .saw-header .saw-toggler {
+        pointer-events: none;
+    }
+}
+
+@media (max-width: 991px) and (prefers-reduced-motion: reduce) {
+    .saw-drawer,
+    .saw-drawer__scrim,
+    .saw-drawer__panel,
+    .saw-drawer__head,
+    .saw-drawer__item {
+        transition: none !important;
+    }
+
+    .saw-drawer__head,
+    .saw-drawer__item {
+        opacity: 1;
+        transform: none;
+    }
+}

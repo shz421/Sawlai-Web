@@ -80,7 +80,6 @@
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
 
-    const nav = document.getElementById("navbarSupportedContent");
     const navLinks = document.querySelectorAll(".saw-links .nav-link");
     const path = window.location.pathname.toLowerCase();
     const isHomePath = path === "/" || path.endsWith("/index.html");
@@ -118,61 +117,12 @@
     setActiveFromLocation();
     window.addEventListener("hashchange", setActiveFromLocation);
 
-    const navToggle = document.querySelector(".saw-toggler");
-    let navBackdrop = document.querySelector(".saw-menu-backdrop");
-
-    if (nav && navToggle && !navBackdrop) {
-        navBackdrop = document.createElement("div");
-        navBackdrop.className = "saw-menu-backdrop";
-        nav.parentNode.insertBefore(navBackdrop, nav.nextSibling);
-    }
-
-    const setMenuOpen = function (open) {
-        if (!nav || !navToggle || !navBackdrop) return;
-
-        nav.classList.toggle("is-open", open);
-        navToggle.classList.toggle("is-open", open);
-        navBackdrop.classList.toggle("is-open", open);
-        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-        document.body.classList.toggle("saw-menu-open", open);
-    };
-
-    if (nav && navToggle) {
-        navToggle.addEventListener("click", function () {
-            setMenuOpen(!nav.classList.contains("is-open"));
-        });
-
-        navBackdrop.addEventListener("click", function () {
-            setMenuOpen(false);
-        });
-
-        document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") {
-                setMenuOpen(false);
-            }
-        });
-
-        window.addEventListener("resize", function () {
-            if (window.innerWidth > 991) {
-                setMenuOpen(false);
-            }
-        });
-    }
-
-    navLinks.forEach(function (link) {
-        link.addEventListener("click", function () {
-            clearActiveLinks();
-            link.classList.add("nav-active");
-            setMenuOpen(false);
-        });
-    });
-
     const words = [
         "စာရေးဆရာများ",
-        "နာမည်ကြီးစာအုပ်များ",
+        "နာမည်ကြီး စာအုပ်များ",
         "စာအုပ်ပေါင်း ၂၆၀၀၀+",
-        "အင်္ဂလိပ်စာအုပ်များ",
-        "အသံစာအုပ်များ"
+        "အင်္ဂလိပ် စာအုပ်များ",
+        "အသံ စာအုပ်များ"
     ];
     const rotatingWord = document.getElementById("rotating-word");
     let wordIndex = 0;
@@ -213,12 +163,18 @@
     });
 
     if (typeof AOS !== "undefined") {
-        AOS.init({
-            once: false,
-            offset: 80,
-            duration: 700,
-            easing: "ease-out-cubic"
-        });
+        document.documentElement.classList.add("aos-ready");
+        try {
+            AOS.init({
+                once: false,
+                offset: 80,
+                duration: 700,
+                easing: "ease-out-cubic",
+                disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            });
+        } catch (error) {
+            document.documentElement.classList.remove("aos-ready");
+        }
     }
 
     const escapeHtml = function (value) {

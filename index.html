@@ -21,8 +21,16 @@
     <link rel="stylesheet" href="assets/styles/style.css">
     <link rel="stylesheet" href="assets/styles/responsive.css">
     <link rel="stylesheet" href="assets/styles/site.css?v=18">
+    <link rel="stylesheet" href="assets/styles/mobile-nav.css?v=2">
     <link rel="stylesheet" href="assets/styles/3d-showcase.css?v=12">
     <link rel="stylesheet" href="assets/styles/library-theme.css">
+    <link rel="stylesheet" href="assets/styles/home-reveal.css?v=1">
+    <noscript>
+        <style>
+            #preloader { display: none; }
+            [data-aos] { opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; }
+        </style>
+    </noscript>
 </head>
 
 <body>
@@ -65,7 +73,7 @@
                 <div class="particle-layer" aria-hidden="true"></div>
                 <div class="container">
                     <div class="hero-grid">
-                        <div class="hero-copy" data-aos="fade-up" data-aos-duration="900">
+                        <div class="hero-copy" data-aos="saw-rise">
                             <p class="eyebrow">Premium Digital Library</p>
                             <h1 id="hero-title">
                                 <span class="fixed-mm">သင်အကြိုက်ဆုံး</span>
@@ -78,7 +86,7 @@
                                 device.</p>
 
                             <div class="hero-buttons">
-                                <div class="premium-cta-bar" data-aos="fade-up" data-aos-delay="120">
+                                <div class="premium-cta-bar">
                                     <p class="premium-cta-text">Read Anywhere. Anytime.</p>
                                     <a href="#download"
                                         id="download-now-btn" class="btn-premium cta-pulse premium-cta-btn">Download
@@ -146,36 +154,42 @@
 
             <section class="features-section section-pad" id="features" aria-labelledby="features-title">
                 <div class="container">
-                    <div class="section-head" data-aos="fade-up">
+                    <div class="section-head" data-aos="saw-rise">
                         <p class="eyebrow">Core Features</p>
                         <h2 id="features-title">Built for serious readers</h2>
                     </div>
 
                     <div class="feature-grid">
-                        <article class="feature-card" data-aos="fade-up"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                        <article class="feature-card" data-aos="saw-rise"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
                             <h3>Offline & Audio Reading</h3>
                             <p>အင်တာနက်မလိုဘဲ ဒေါင်းလုပ်ချပြီး စာဖတ်နိုင်သလို အသံစာအုပ်များကိုလည်း နားဆင်နိုင်ပါသည်။</p>
                         </article>
-                        <article class="feature-card" data-aos="fade-up" data-aos-delay="60"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><path d="M12 19v4" /><path d="M8 23h8" /></svg>
+
+                        <article class="feature-card" data-aos="saw-rise"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><path d="M12 19v4" /><path d="M8 23h8" /></svg>
                             <h3>Add Books</h3>
                             <p>သင်နှစ်သက်သော စာအုပ်များကို အလွယ်တကူ ထည့်သွင်းစီမံနိုင်ပါသည်။</p>
                         </article>
-                        <article class="feature-card" data-aos="fade-up" data-aos-delay="120"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
+
+                        <article class="feature-card" data-aos="saw-rise"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
+                            <h3>Resume Reading</h3>
+                            <p>ဖတ်နေသောနေရာ အတိကျအတိုင်း အခြားဖုန်းများတွင်လည်း စာအုပ်များပြန်လည်ဖတ်ရှုနိင်ပါသည်။</p>
+                        </article>
+
+                        <article class="feature-card" data-aos="saw-rise"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
                             <h3>Fast Search</h3>
                             <p>Smart filter များဖြင့် စာအုပ်နှင့် စာရေးဆရာများကို လျင်မြန်စွာ ရှာဖွေနိုင်ပါသည်။</p>
                         </article>
-                        <article class="feature-card feature-card-device" data-aos="fade-up" data-aos-delay="180"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="9" rx="2" /><path d="M8.5 13v4" /><path d="M5.5 17h6" /><rect x="16" y="9" width="6" height="11" rx="2" /></svg>
+
+                        <article class="feature-card feature-card-device" data-aos="saw-rise"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="9" rx="2" /><path d="M8.5 13v4" /><path d="M5.5 17h6" /><rect x="16" y="9" width="6" height="11" rx="2" /></svg>
                             <h3>Multi Device Support</h3>
-                            <p>Android၊ iOS နှင့် ကွန်ပျူတာတို့တွင် ဆက်လက်ဖတ်ရှုနိုင်ပါသည်။</p>
+                            <p>Android၊ iOS နှင့် Windows တို့တွင် ဆက်လက်ဖတ်ရှုနိုင်ပါသည်။</p>
                         </article>
-                        <article class="feature-card" data-aos="fade-up" data-aos-delay="240"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
+
+                        <article class="feature-card" data-aos="saw-rise"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
                             <h3>Bookmark System</h3>
                             <p>ဖတ်ရှုပြီးသားနေရာကို မှတ်ထားပြီး တိကျသည့်စာမျက်နှာသို့ ပြန်ဝင်နိုင်ပါသည်။</p>
                         </article>
-                        <article class="feature-card" data-aos="fade-up" data-aos-delay="300"><svg class="feature-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
-                            <h3>Dark Mode Reading</h3>
-                            <p>အမှောင်ပိုင်းတွင် မျက်စိသက်သာစွာ အချိန်ကြာမြင့်စွာ ဖတ်ရှုနိုင်ပါသည်။</p>
-                        </article>
+
                     </div>
                 </div>
             </section>
@@ -183,11 +197,11 @@
             <section class="showcase-section section-pad" aria-labelledby="showcase-title">
                 <div class="container">
                     <div class="showcase-3d-layout" id="showcase-3d-layout">
-                        <div class="section-head" data-aos="fade-up">
+                        <div class="section-head" data-aos="saw-rise">
                             <p class="eyebrow">Screenshots</p>
                             <h2 id="showcase-title">Inside the app experience</h2>
                         </div>
-                        <div class="showcase-viewport" id="showcase-track" tabindex="0"
+                        <div class="showcase-viewport" id="showcase-track" tabindex="0" data-aos="saw-rise"
                             aria-label="Sawlai Library app screenshots">
                             <article class="shot-card"><img src="assets/images/homep.png" alt="Sawlai home screen with categories, newly added and trending books" loading="lazy"></article>
                             <article class="shot-card"><img src="assets/images/search.png" alt="Search for books by author or title" loading="lazy"></article>
@@ -207,26 +221,26 @@
 
             <section class="download-section section-pad" id="download" aria-labelledby="download-title">
                 <div class="container">
-                    <div class="section-head" data-aos="fade-up">
+                    <div class="section-head" data-aos="saw-rise">
                         <p class="eyebrow">Download</p>
                         <h2 id="download-title">Choose your platform</h2>
                     </div>
                     <div class="download-grid">
                         <a class="download-card"
                             href="https://play.google.com/store/apps/details?id=digital.online.books"
-                            data-aos="fade-up">
+                            data-aos="saw-rise">
                             <span class="download-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.2 12l2.498-2.491zM5.864 2.658 16.802 8.99l-2.302 2.302-8.636-8.634z" /></svg></span>
                             <span class="download-name">Google Play</span>
                             <small>Android အတွက် ဒေါင်းလုပ်ရယူပါ</small>
                         </a>
                         <a class="download-card" href="https://testflight.apple.com/join/qSHPRaGD"
-                            data-aos="fade-up" data-aos-delay="100">
+                            data-aos="saw-rise">
                             <span class="download-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.54c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.61-1.7-3.18-1.72-1.35-.14-2.64.79-3.33.79-.69 0-1.75-.77-2.87-.75-1.48.02-2.84.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.18-.02 1.93-1.08 2.65-2.14.83-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.53z" /><path d="M15.5 5.6c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z" /></svg></span>
                             <span class="download-name">Apple Store</span>
                             <small>iOS အတွက် ဒေါင်းလုပ်ရယူပါ</small>
                         </a>
                         <a class="download-card" href="https://lib.sawlai.com/Others/Sawlai-Library.zip"
-                            data-aos="fade-up" data-aos-delay="200">
+                            data-aos="saw-rise">
                             <span class="download-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4.6l7.4-1v7.9H3V4.6zm8.4-1.1L21 2.2v9.3h-9.6V3.5zM3 12.5h7.4v7.9L3 19.4v-6.9zm8.4 0H21v9.3l-9.6-1.3v-8z" /></svg></span>
                             <span class="download-name">Windows App</span>
                             <small>ကွန်ပျူတာအတွက် ဒေါင်းလုပ်ရယူပါ</small>
@@ -234,7 +248,7 @@
                     </div>
 
                     <a class="download-demo" href="https://www.facebook.com/share/v/1C2oXJ9LbC/"
-                        target="_blank" rel="noopener" data-aos="fade-up" data-aos-delay="300">
+                        target="_blank" rel="noopener" data-aos="saw-rise">
                         <span class="download-demo-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z" /></svg></span>
                         <span class="download-demo-copy">
                             <span class="download-demo-title">Watch Demo</span>
@@ -247,7 +261,7 @@
 
             <section class="community-section section-pad" id="community" aria-labelledby="community-title">
                 <div class="container">
-                    <div class="community-panel" data-aos="fade-up">
+                    <div class="community-panel" data-aos="saw-rise">
                         <div class="community-copy">
                             <p class="eyebrow">Reading Community</p>
                             <h2 id="community-title">Reader Leaderboard</h2>
@@ -285,7 +299,7 @@
             <section class="faq-section section-pad" id="faq" aria-labelledby="faq-title">
                 <div class="container">
                     <div class="faq-layout">
-                        <div class="faq-rail" data-aos="fade-up">
+                        <div class="faq-rail" data-aos="saw-rise">
                             <p class="eyebrow">FAQ</p>
                             <h2 id="faq-title">Frequently asked questions</h2>
                             <p class="faq-rail-lead">အမေးများသော မေးခွန်းများနှင့် ၎င်းတို့၏ အဖြေများကို ဤနေရာတွင် စုစည်းပေးထားပါသည်။ ရှာဖွေမတွေ့ရှိသေးပါက ကျွန်ုပ်တို့ထံ တိုက်ရိုက် ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။</p>
@@ -295,8 +309,8 @@
                             </a>
                         </div>
 
-                        <div class="faq-list" data-aos="fade-up" data-aos-delay="100">
-                            <article class="faq-item">
+                        <div class="faq-list">
+                            <article class="faq-item" data-aos="saw-rise">
                                 <button class="faq-toggle" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
                                     <span class="faq-num" aria-hidden="true">01</span>
                                     <span class="faq-text">စာအုပ်များ တိုက်ရိုက်ထည့်သွင်းလို့ ရပါသလား။</span>
@@ -308,7 +322,7 @@
                                     </div>
                                 </div>
                             </article>
-                            <article class="faq-item">
+                            <article class="faq-item" data-aos="saw-rise">
                                 <button class="faq-toggle" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
                                     <span class="faq-num" aria-hidden="true">02</span>
                                     <span class="faq-text">ဝက်ဘ်ဆိုဒ်စာမျက်နှာတွင် ဖော်ပြခံရရန် မည်သို့ စာဖတ်ရမည်နည်း။</span>
@@ -320,7 +334,7 @@
                                     </div>
                                 </div>
                             </article>
-                            <article class="faq-item">
+                            <article class="faq-item" data-aos="saw-rise">
                                 <button class="faq-toggle" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
                                     <span class="faq-num" aria-hidden="true">03</span>
                                     <span class="faq-text">မူပိုင်ခွင့်ရှိသော စာအုပ်များကို မည်သို့ ပယ်ရှားနိုင်ပါသလဲ။</span>
@@ -332,7 +346,7 @@
                                     </div>
                                 </div>
                             </article>
-                            <article class="faq-item">
+                            <article class="faq-item" data-aos="saw-rise">
                                 <button class="faq-toggle" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
                                     <span class="faq-num" aria-hidden="true">04</span>
                                     <span class="faq-text">ပရီမီယံဝန်ဆောင်မှုကို ဝယ်ယူအသုံးပြုနိုင်ပါသလား။</span>
@@ -344,7 +358,7 @@
                                     </div>
                                 </div>
                             </article>
-                            <article class="faq-item">
+                            <article class="faq-item" data-aos="saw-rise">
                                 <button class="faq-toggle" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
                                     <span class="faq-num" aria-hidden="true">05</span>
                                     <span class="faq-text">မည်သို့သော လုပ်ဆောင်ချက်များကြောင့် အကောင့်ပိတ်ခံရနိုင်ပါသလဲ။</span>
@@ -383,7 +397,8 @@
     <script src="assets/scripts/jquery.js"></script>
     <script src="assets/scripts/bootstrap.min.js"></script>
     <script src="assets/scripts/aos.js"></script>
-    <script src="assets/scripts/site.js?v=12"></script>
+    <script src="assets/scripts/site.js?v=14"></script>
+    <script src="assets/js/mobile-nav.js?v=1"></script>
     <script src="assets/js/phone-showcase.js?v=7" defer></script>
 </body>
 
